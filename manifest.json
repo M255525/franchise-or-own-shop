@@ -1,0 +1,16 @@
+{
+  "name": "加盟或自己開店評估",
+  "short_name": "加盟或自己開",
+  "description": "加盟還是自己開？把加盟金、權利金、保證金、進貨價差攤開，比較兩條路的開辦資金、每月損益與回本期，再逐條檢查加盟合約紅旗",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF0E6",
+  "theme_color": "#8A3B24",
+  "lang": "zh-TW",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
