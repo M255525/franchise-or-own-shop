@@ -4,7 +4,7 @@
 
 - 純靜態：`index.html`（CSS）＋`data.js`（計算引擎 `window.FOOS`，node 可 require）＋`app.js`（畫面）＋`watermark.js`（`TOOL_WATERMARK` 馬克老師浮水印，列印用）＋`manual.html`＋PWA。
 - 本機預覽 port **8927**（`.claude/launch.json` 的 `franchise-or-own-shop`）。visitor-badge `m255525.franchiseorownshop`（手冊 `.manual`）。
-- 尚未上線。上線後在這裡記網址與日期；改版要升 `service-worker.js` 的 `CACHE_NAME` 再 push。
+- **2026-12-02 已上線** <https://m255525.github.io/franchise-or-own-shop/>（`publish.mjs`：建 repo＋push → 開 Pages → 補 master 部署規則 → workflow_dispatch）。程式牆 `REPO_META`、github-dashboard、AI 工具導航已登記。改版後升 `service-worker.js` 的 `CACHE_NAME` 再 push。
 
 ## 規則（`data.js`，改了跑 `node tools/test_engine.mjs`）
 - 要回本的錢＝一次性支出 − 保證金（期滿可退）− 週轉金（是手上現金）。每月淨現金＝營業額 ×（1 − 進貨率 − 抽成%）− 固定支出（含**老闆薪水**、系統費、固定權利金／行銷）；不扣折舊。
