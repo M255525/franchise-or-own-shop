@@ -1,28 +1,39 @@
-# 產生 PWA 圖示（範本版：主色底＋圓角紙卡＋工具代表字）。可依畫風改成程式自繪的圖案。
+# 產生 PWA 圖示：奶油底＋上方藍白橘遮陽棚條紋＋雙岔路標（左藍「加盟」、右橘「自己開」）
 import os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-MAIN, PAPER, INK, GLYPH = '#8A3B24', '#FFFBF7', '#8A3B24', '盟'
+BG, INK, FR, OWN, CREAM = '#F4EEE1', '#2B2A33', '#1F5A8A', '#C0561F', '#FFF8EC'
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'icons')
 os.makedirs(out, exist_ok=True)
-FONT = None
-for f in (r'C:\Windows\Fonts\msjhbd.ttc', r'C:\Windows\Fonts\msjh.ttc'):
-    if os.path.exists(f): FONT = f; break
 
 
 def draw(size, pad):
     s = 4 * size
-    im = Image.new('RGB', (s, s), MAIN)
+    im = Image.new('RGB', (s, s), BG)
     d = ImageDraw.Draw(im)
     x0, x1 = pad * s, (1 - pad) * s
     w = x1 - x0
-    d.rounded_rectangle([x0, x0, x1, x1], radius=w * .18, fill=PAPER)
-    font = ImageFont.truetype(FONT, int(w * .62)) if FONT else ImageFont.load_default()
-    d.text((s / 2, s / 2), GLYPH, fill=INK, font=font, anchor='mm')
+    # 遮陽棚：四色條紋＋底部波浪
+    top, h = x0, w * .26
+    cols = [FR, CREAM, OWN, CREAM]
+    n = 8
+    for i in range(n):
+        d.rectangle([x0 + w * i / n, top, x0 + w * (i + 1) / n, top + h], fill=cols[i % 4])
+        cx = x0 + w * (i + .5) / n
+        d.pieslice([cx - w / n / 2, top + h - w / n / 2, cx + w / n / 2, top + h + w / n / 2], 0, 180, fill=cols[i % 4])
+    # 路標柱
+    px = x0 + w * .5
+    d.rectangle([px - w * .035, top + h + w * .06, px + w * .035, x1], fill=INK)
+    # 右箭頭（自己開，橘）
+    y1 = top + h + w * .14
+    d.polygon([(px, y1), (px + w * .34, y1), (px + w * .44, y1 + w * .08), (px + w * .34, y1 + w * .16), (px, y1 + w * .16)], fill=OWN)
+    # 左箭頭（加盟，藍）
+    y2 = y1 + w * .24
+    d.polygon([(px, y2), (px - w * .34, y2), (px - w * .44, y2 + w * .08), (px - w * .34, y2 + w * .16), (px, y2 + w * .16)], fill=FR)
     return im.resize((size, size), Image.LANCZOS)
 
 
-draw(192, .1).save(os.path.join(out, 'icon-192.png'))
-draw(512, .1).save(os.path.join(out, 'icon-512.png'))
-draw(512, .2).save(os.path.join(out, 'icon-maskable-512.png'))
+draw(192, .06).save(os.path.join(out, 'icon-192.png'))
+draw(512, .06).save(os.path.join(out, 'icon-512.png'))
+draw(512, .18).save(os.path.join(out, 'icon-maskable-512.png'))
 print('ok')
